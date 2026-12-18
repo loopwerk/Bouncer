@@ -83,7 +83,7 @@ function runUpstream(): void {
 
 /** Waits until Bouncer listens and has downloaded its IP and spam lists, so every filter is active. */
 async function waitUntilReady(logPath: string, bouncer: ReturnType<typeof spawn>): Promise<void> {
-  const ready = ["Listening on", "Datacenter and VPN lists updated", "Referrer spam list updated"];
+  const ready = ["listening on", "Datacenter and VPN lists updated", "Referrer spam list updated"];
   const deadline = Date.now() + 60_000;
   while (Date.now() < deadline) {
     const log = readFileSync(logPath, "utf8");

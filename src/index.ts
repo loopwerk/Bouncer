@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
 import { loadConfig } from "./config.ts";
@@ -15,6 +16,8 @@ const USER_AGENT = "bouncer";
 const SCRIPT_TTL_MS = 60 * 60 * 1000;
 const DOWNLOAD_TIMEOUT_MS = 30 * 1000;
 const EVENT_TIMEOUT_MS = 10 * 1000;
+
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 
 async function fetchText(url: string): Promise<string> {
   const response = await fetch(url, { headers: { "user-agent": USER_AGENT }, signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
@@ -70,7 +73,12 @@ const app = createApp({
 });
 
 const server = serve({ fetch: app.fetch, port: config.server.port, hostname: config.server.host }, (info) => {
-  log({ level: "info", msg: `Listening on ${info.address}:${info.port}`, upstream: config.upstream, ipHeader: config.ipHeader });
+  log({
+    level: "info",
+    msg: `Bouncer ${version} listening on ${info.address}:${info.port}`,
+    upstream: config.upstream,
+    ipHeader: config.ipHeader,
+  });
 });
 
 // Docker sends SIGTERM on stop; without a handler Node would wait for the kill timeout.
