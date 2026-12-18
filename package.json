@@ -1,6 +1,6 @@
 {
   "name": "bouncer",
-  "version": "0.1.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Bot-filtering proxy between a website and its Umami analytics server",
   "license": "PolyForm-Shield-1.0.0",
